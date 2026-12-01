@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "KOTTNEX Apparels Private Limited",
+    "identifier": "kotnex.com",
+    "documentationUrl": "https://kotnex.com/llms.txt",
+    "logoUrl": "https://kotnex.com/favicon.svg"
+  },
+  "entries": []
+}

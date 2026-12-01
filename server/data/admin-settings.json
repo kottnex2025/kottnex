@@ -1,0 +1,92 @@
+{
+  "banners": {
+    "hero": "",
+    "offer": "",
+    "collection": ""
+  },
+  "heroSlides": [
+    {
+      "title": "Explore shirts",
+      "subtitle": "Premium seasonal edits curated for KOTTNEX.",
+      "buttonText": "Shop shirts",
+      "buttonLink": "/products?gender=Men",
+      "images": [
+        "https://res.cloudinary.com/dkmi36fh6/image/upload/v1781074475/ecommerce/products/storefront/hero-slide-1/hero-0-0/biejqcrpk5tjoimhnusa.jpg",
+        "https://res.cloudinary.com/dkmi36fh6/image/upload/v1781076333/ecommerce/products/storefront/hero-slide-1/hero-0-1/vzqy72x3njh6kw15dmhz.jpg",
+        "https://res.cloudinary.com/dkmi36fh6/image/upload/v1781077423/kotnex/homepage/banners/hero/slide-1/jrny9xf8lgrexkdtmhot.jpg"
+      ]
+    },
+    {
+      "title": "Light layers",
+      "subtitle": "Breathable wardrobe staples for elevated daily dressing.",
+      "buttonText": "Shop women",
+      "buttonLink": "/products?gender=Women",
+      "images": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "title": "Built for movement",
+      "subtitle": "Sharp denim fits and versatile trousers for every plan.",
+      "buttonText": "View denim",
+      "buttonLink": "/products",
+      "images": [
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "title": "Jeans",
+      "href": "/products?category=Jeans",
+      "image": ""
+    },
+    {
+      "title": "Shirts",
+      "href": "/products?category=Shirts",
+      "image": "https://res.cloudinary.com/dkmi36fh6/image/upload/v1781366811/kotnex/homepage/categories/shirts/gkb0zl3dvkcjik5kxbwq.jpg"
+    },
+    {
+      "title": "Tshirt",
+      "href": "/products?category=Trousers",
+      "image": "https://res.cloudinary.com/dkmi36fh6/image/upload/v1781365795/kotnex/homepage/categories/tshirt/tijx4l0w5xr0psgnlnro.jpg"
+    },
+    {
+      "title": "Shoes",
+      "href": "/products?category=Shoes",
+      "image": "https://res.cloudinary.com/dkmi36fh6/image/upload/v1781412124/kotnex/homepage/categories/shoes/ec2wbmm7vf2akln460wp.jpg"
+    }
+  ],
+  "homepage": {
+    "newArrivals": true,
+    "trending": true,
+    "bestSellers": true,
+    "collections": true
+  },
+  "roles": {
+    "superAdmin": [],
+    "admin": [],
+    "staff": []
+  },
+  "coupons": [
+    {
+      "code": "KOTTNEX10",
+      "type": "Percent",
+      "value": 10,
+      "minimumOrder": 999,
+      "isActive": true
+    }
+  ],
+  "shipping": {
+    "carrier": "Manual",
+    "freeShippingAbove": 1499,
+    "defaultTrackingPrefix": "",
+    "codEnabled": true,
+    "prepaidEnabled": true
+  },
+  "notifications": []
+}

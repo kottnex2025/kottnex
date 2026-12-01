@@ -1,0 +1,18 @@
+# KOTTNEX
+
+> KOTTNEX is an Indian fashion store for premium men's and women's clothing, with product browsing, wishlists, secure checkout, delivery information, and customer support.
+
+## Shop
+
+- [All products](https://kotnex.com/products): Browse the current KOTTNEX clothing collection.
+- [Men's collection](https://kotnex.com/products?gender=Men): Browse clothing for men.
+- [Women's collection](https://kotnex.com/products?gender=Women): Browse clothing for women.
+
+## Customer information
+
+- [About KOTTNEX](https://kotnex.com/about-us): Learn about KOTTNEX Apparels.
+- [Contact support](https://kotnex.com/contact-us): Customer support and contact details.
+- [Shipping policy](https://kotnex.com/shipping-policy): Delivery and shipping information.
+- [Returns policy](https://kotnex.com/return-refund-policy): Returns and exchange information.
+- [Privacy policy](https://kotnex.com/privacy-policy): Privacy practices.
+- [Terms and conditions](https://kotnex.com/terms-and-conditions): Terms for using the store.
