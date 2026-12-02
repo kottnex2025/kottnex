@@ -285,6 +285,7 @@ export default function ShowcaseCarousel({ settings, onFirstImageLoad }) {
                       loading={!isMobile && preloadedSlideIndexes.has(slideIndex) ? 'eager' : 'lazy'}
                       fetchPriority={slideIndex === 0 && imageIndex === 0 ? 'high' : undefined}
                       onLoad={slideIndex === 0 && imageIndex === 0 ? notifyFirstImageLoad : undefined}
+                      onError={slideIndex === 0 && imageIndex === 0 ? notifyFirstImageLoad : undefined}
                       width="1200"
                       height="960"
                       className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
@@ -327,7 +328,7 @@ export default function ShowcaseCarousel({ settings, onFirstImageLoad }) {
         >
           {mobileSlides.map((item, index) => (
             <article key={item.src} className="relative min-w-full min-h-[520px] overflow-hidden bg-slate-200">
-              <img src={isMobile && index === activeMobileIndex ? heroImageUrl(item.src, 900) : undefined} srcSet={isMobile && index === activeMobileIndex ? `${heroImageUrl(item.src, 480)} 480w, ${heroImageUrl(item.src, 720)} 720w, ${heroImageUrl(item.src, 900)} 900w` : undefined} sizes="100vw" alt={item.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} onLoad={index === 0 ? notifyFirstImageLoad : undefined} width="900" height="1200" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={isMobile && index === activeMobileIndex ? heroImageUrl(item.src, 900) : undefined} srcSet={isMobile && index === activeMobileIndex ? `${heroImageUrl(item.src, 480)} 480w, ${heroImageUrl(item.src, 720)} 720w, ${heroImageUrl(item.src, 900)} 900w` : undefined} sizes="100vw" alt={item.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} onLoad={index === 0 ? notifyFirstImageLoad : undefined} onError={index === 0 ? notifyFirstImageLoad : undefined} width="900" height="1200" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                 <p className="text-[11px] uppercase tracking-[0.35em] text-white/70">{item.slide.eyebrow}</p>
