@@ -336,7 +336,24 @@ router.post("/uploads", handleUploadFiles, async (req, res) => {
     const images = await Promise.all(req.files.map((file) => uploadToCloudinary(file, folder)));
     res.status(201).json({ images });
   } catch (error) {
-    res.status(502).json({ message: error.message || "Cloudinary upload failed." });
+    // Cloudinary's SDK often exposes provider failures only as an HTTP status
+    // (for example, a 403 for an API key that lacks upload permission). Keep
+    // secrets out of the log, but retain enough context to diagnose the
+    // deployed environment from the hosting logs.
+    const providerStatus = Number(error?.http_code || error?.statusCode || error?.status);
+    console.error("Cloudinary upload failed", {
+      message: error?.message || "Unknown Cloudinary upload error",
+      status: Number.isInteger(providerStatus) ? providerStatus : undefined,
+      cloudName: process.env.CLOUDINARY_CLOUD_NAME || "not configured"
+    });
+
+    if (providerStatus === 403) {
+      return res.status(502).json({
+        message: "Cloudinary denied this upload (403). Check that Render uses an upload-enabled API key and secret from the same Cloudinary product environment."
+      });
+    }
+
+    return res.status(502).json({ message: error?.message || "Cloudinary upload failed." });
   }
 });
 
