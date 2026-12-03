@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth, useUser } from '@clerk/clerk-react'
 import {
   Bell,
@@ -347,6 +347,7 @@ export default function Admin() {
   const [selectedOrderIds, setSelectedOrderIds] = useState([])
   const [selectedOrder, setSelectedOrder] = useState(null)
   const [activeSection, setActiveSection] = useState('dashboard')
+  const productEditorRef = useRef(null)
 
   const email = user?.primaryEmailAddress?.emailAddress
 
@@ -535,6 +536,20 @@ export default function Admin() {
     setOrderPage(1)
   }, [orderSearch, orderStatusFilter, orderPaymentFilter, orderDateFilter])
 
+  // The product editor only exists after switching to the Products section.
+  // Scroll after React has rendered it; scrolling inside the click handler can
+  // run too early and made Edit appear to do nothing on smaller screens.
+  useEffect(() => {
+    if (activeSection !== 'products' || !editingProduct) return undefined
+
+    const frame = window.requestAnimationFrame(() => {
+      productEditorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      productEditorRef.current?.querySelector('input[name="product-title"]')?.focus({ preventScroll: true })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [activeSection, editingProduct])
+
   function getOrderDraft(order) {
     return { ...order, ...(orderDrafts[order.id] || {}) }
   }
@@ -611,7 +626,6 @@ export default function Admin() {
         : [createEmptyVariant({ images: product.images || [] })]
     )
     setMessage('')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function resetForm() {
@@ -1526,7 +1540,7 @@ export default function Admin() {
 
             {activeSection === 'products' && (
             <section className="grid gap-8 xl:grid-cols-[0.86fr_1.14fr]">
-              <form onSubmit={handleSubmit} className="panel p-5 sm:p-7">
+              <form ref={productEditorRef} onSubmit={handleSubmit} className="panel p-5 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-500">{editingProduct ? 'Edit product' : 'New product'}</p>
@@ -1540,7 +1554,7 @@ export default function Admin() {
                 </div>
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <input className="input-field sm:col-span-2" placeholder="Product title" value={form.title} onChange={(event) => updateField('title', event.target.value)} required />
+                  <input name="product-title" className="input-field sm:col-span-2" placeholder="Product title" value={form.title} onChange={(event) => updateField('title', event.target.value)} required />
                   <input className="input-field sm:col-span-2" placeholder="Slug, optional" value={form.slug} onChange={(event) => updateField('slug', event.target.value)} />
                   <textarea className="input-field min-h-[8rem] sm:col-span-2" placeholder="Description (optional)" value={form.description} onChange={(event) => updateField('description', event.target.value)} />
                   <select className="input-field sm:col-span-2" value={form.gender} onChange={(event) => updateField('gender', event.target.value)} required>
